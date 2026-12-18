@@ -1,0 +1,9 @@
+# 在引入 JDBC 或 MyBatis-Plus 后启用 neon profile。
+spring:
+  datasource:
+    url: ${NEON_JDBC_URL}
+    username: ${NEON_USERNAME}
+    password: ${NEON_PASSWORD}
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 0
