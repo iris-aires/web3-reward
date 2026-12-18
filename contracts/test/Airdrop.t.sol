@@ -9,8 +9,8 @@ import {RewardToken} from "../src/RewardToken.sol";
 contract AirdropTest is Test {
     RewardToken internal token;
     Airdrop internal drop;
-    address internal admin;
-    uint256 internal adminKey;
+    address internal projectAddress;
+    uint256 internal projectSigningKey;
     address internal alice;
     address internal bob;
     uint256 internal deadline;
@@ -21,12 +21,12 @@ contract AirdropTest is Test {
     event Claimed(address indexed recipient, uint256 amount, uint256 indexed nonce);
 
     function setUp() public {
-        // admin 只负责签名。初始代币由部署者（测试合约）持有。
-        (admin, adminKey) = makeAddrAndKey("platform-test-only");
+        // 项目方只负责签发领取凭证。初始代币由部署者（测试合约）持有。
+        (projectAddress, projectSigningKey) = makeAddrAndKey("platform-test-only");
         alice = makeAddr("alice");
         bob = makeAddr("bob");
         token = new RewardToken(address(this));
-        drop = new Airdrop(address(token), admin);
+        drop = new Airdrop(address(token), projectAddress);
         token.transfer(address(drop), POOL);
         deadline = block.timestamp + 1 days;
     }
@@ -52,7 +52,7 @@ contract AirdropTest is Test {
             )
         );
         bytes32 digest = keccak256(abi.encodePacked(hex"1901", domain, structHash));
-        (uint8 v, bytes32 r, bytes32 s) = vm.sign(adminKey, digest);
+        (uint8 v, bytes32 r, bytes32 s) = vm.sign(projectSigningKey, digest);
         return abi.encodePacked(r, s, v);
     }
 
@@ -62,14 +62,14 @@ contract AirdropTest is Test {
 
     function test_Deployment() public view {
         assertEq(address(drop.token()), address(token));
-        assertEq(drop.authorizedSigner(), admin);
+        assertEq(drop.authorizedSigner(), projectAddress);
         assertEq(token.balanceOf(address(drop)), POOL);
         assertFalse(drop.usedNonces(alice, NONCE));
     }
 
     function test_RevertWhen_ZeroToken() public {
         vm.expectRevert(Airdrop.ZeroAddress.selector);
-        new Airdrop(address(0), admin);
+        new Airdrop(address(0), projectAddress);
     }
 
     function test_RevertWhen_ZeroSigner() public {
@@ -79,7 +79,7 @@ contract AirdropTest is Test {
 
     function test_RevertWhen_TokenHasNoCode() public {
         vm.expectRevert(abi.encodeWithSelector(Airdrop.InvalidTokenContract.selector, alice));
-        new Airdrop(alice, admin);
+        new Airdrop(alice, projectAddress);
     }
 
     function test_Claim_TransfersAndEmits() public {
@@ -91,7 +91,7 @@ contract AirdropTest is Test {
         assertTrue(drop.usedNonces(alice, NONCE));
         assertEq(token.balanceOf(alice), REWARD);
         assertEq(token.balanceOf(address(drop)), POOL - REWARD);
-        assertEq(token.balanceOf(admin), 0);
+        assertEq(token.balanceOf(projectAddress), 0);
     }
 
     function test_RevertWhen_AmountZero() public {
@@ -167,7 +167,7 @@ contract AirdropTest is Test {
     }
 
     function test_RevertWhen_UnauthorizedSigner() public {
-        (, adminKey) = makeAddrAndKey("untrusted-test-only");
+        (, projectSigningKey) = makeAddrAndKey("untrusted-test-only");
         bytes memory sig = _aliceSignature();
         vm.expectRevert(Airdrop.InvalidSignature.selector);
         vm.prank(alice);
@@ -191,7 +191,7 @@ contract AirdropTest is Test {
 
     function test_RevertWhen_VerifyingContractChanged() public {
         bytes memory sig = _aliceSignature();
-        Airdrop other = new Airdrop(address(token), admin);
+        Airdrop other = new Airdrop(address(token), projectAddress);
         token.transfer(address(other), POOL);
         vm.expectRevert(Airdrop.InvalidSignature.selector);
         vm.prank(alice);

@@ -2,6 +2,7 @@ package com.web3.reward;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.web3j.abi.FunctionEncoder;
 import org.web3j.abi.FunctionReturnDecoder;
@@ -14,26 +15,33 @@ import org.web3j.protocol.Web3j;
 import org.web3j.protocol.core.DefaultBlockParameterName;
 import org.web3j.protocol.core.methods.request.Transaction;
 import org.web3j.protocol.core.methods.response.EthCall;
+import org.web3j.utils.Numeric;
 
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 @SpringBootTest
 class AbiEncodeTest {
     @Autowired
     private Web3j web3j;
+    @Value("${web3.reward-token-contract-address}")
+    private String rewardTokenContractAddress;
+    @Value("${USER_ALICE_ADDRESS}")
+    private String aliceUserAddress;
+    @Value("${web3.anvil-chain-id}")
+    private BigInteger expectedChainId;
+
     @Test
     void testEncodeBalanceOf() throws IOException {
-
-        String alice = "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC";
 
         // 1. 定义合约方法
         Function function = new Function(
                 "balanceOf",
-                List.of(new Address(alice)),
+                List.of(new Address(aliceUserAddress)),
                 List.of(new TypeReference<Uint256>() {})
         );
 
@@ -45,15 +53,15 @@ class AbiEncodeTest {
 
         // 4. 对比 Cast 生成的结果
         assertEquals(
-                "0x70a082310000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+                "0x70a08231" + "0".repeat(24) + Numeric.cleanHexPrefix(aliceUserAddress).toLowerCase(Locale.ROOT),
                 calldata
         );
 
-        String tokenAddress = "0x5FbDB2315678afecb367f032d93F642f64180aa3";
+        assertEquals(expectedChainId, web3j.ethChainId().send().getChainId());
 
         Transaction transaction = Transaction.createEthCallTransaction(
                 null,
-                tokenAddress,
+                rewardTokenContractAddress,
                 calldata
         );
         EthCall response = web3j.ethCall(
@@ -77,7 +85,9 @@ class AbiEncodeTest {
                 function.getOutputParameters()
         );
 
-// 6. 获取余额
+        assertEquals(1, decoded.size(), "Expected balanceOf data. Check the Anvil deployment and token address.");
+
+        // 6. 获取余额
         BigInteger balance = (BigInteger) decoded.get(0).getValue();
 
         System.out.println("原始余额：" + balance);

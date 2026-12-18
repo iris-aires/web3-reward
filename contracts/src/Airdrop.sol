@@ -25,6 +25,7 @@ contract Airdrop is EIP712, ReentrancyGuard {
 
     IERC20 public immutable token;
 
+    /// @notice 项目方地址，用于验证领取凭证的 EIP-712 签名。
     address public immutable authorizedSigner;
 
     mapping(address => mapping(uint256 => bool)) public usedNonces;
@@ -47,22 +48,22 @@ contract Airdrop is EIP712, ReentrancyGuard {
         uint256 indexed nonce
     );
 
-    constructor(address tokenAddress, address signer) EIP712("Airdrop", "1") {
+    constructor(address rewardTokenContractAddress, address projectAddress) EIP712("Airdrop", "1") {
         // 领取代币地址不能为0地址
-        if (tokenAddress == address(0)) {
+        if (rewardTokenContractAddress == address(0)) {
             revert ZeroAddress();
         }
 
-        if (signer == address(0)) {
-            revert InvalidSigner(signer);
+        if (projectAddress == address(0)) {
+            revert InvalidSigner(projectAddress);
         }
 
-        if (tokenAddress.code.length == 0) {
-            revert InvalidTokenContract(tokenAddress);
+        if (rewardTokenContractAddress.code.length == 0) {
+            revert InvalidTokenContract(rewardTokenContractAddress);
         }
 
-        token = IERC20(tokenAddress);
-        authorizedSigner = signer;
+        token = IERC20(rewardTokenContractAddress);
+        authorizedSigner = projectAddress;
     }
 
     function claim(
@@ -87,8 +88,8 @@ contract Airdrop is EIP712, ReentrancyGuard {
             abi.encode(CLAIM_TYPEHASH, msg.sender, amount, nonce, deadline)
         );
         bytes32 digest = _hashTypedDataV4(structHash);
-        address signer = ECDSA.recover(digest, signature);
-        if (signer != authorizedSigner) {
+        address recoveredSigner = ECDSA.recover(digest, signature);
+        if (recoveredSigner != authorizedSigner) {
             revert InvalidSignature();
         }
 

@@ -1,1 +1,7 @@
 com/web3/reward/RewardApplicationTests.class
+com/web3/reward/service/DiceGameServiceTest.class
+com/web3/reward/AbiEncodeTest.class
+com/web3/reward/TokenControllerTests.class
+com/web3/reward/AbiEncodeTest$1.class
+com/web3/reward/LocalAirdropVoucherServiceTest.class
+com/web3/reward/TokenControllerTests$1.class

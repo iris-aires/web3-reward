@@ -13,28 +13,28 @@ contract Deploy is Script {
 
     function run() external {
         // 1. 读取环境变量
-        address deployer = vm.envAddress("DEPLOYER_ADDRESS");
-        address signer = vm.envAddress("SIGNER_ADDRESS");
+        address deployerEoaAddress = vm.envAddress("DEPLOYER_EOA_ADDRESS");
+        address projectAddress = vm.envAddress("PROJECT_ADDRESS");
 
         // 2. 限制只能部署到本地链
         require(block.chainid == 31337, "Local network only");
 
         console.log("========== Deployment Start ==========");
         console.log("Chain ID:", block.chainid);
-        console.log("Deployer:", deployer);
-        console.log("Authorized Signer:", signer);
+        console.log("Deployer EOA:", deployerEoaAddress);
+        console.log("Project Address:", projectAddress);
 
         // 3. 开始记录需要广播的交易
-        vm.startBroadcast(deployer);
+        vm.startBroadcast(deployerEoaAddress);
 
         // 4. 部署 ERC20 代币合约
-        RewardToken token = new RewardToken(deployer);
+        RewardToken rewardTokenContract = new RewardToken(deployerEoaAddress);
 
         // 5. 部署空投合约
-        Airdrop airdrop = new Airdrop(address(token), signer);
+        Airdrop airdropContract = new Airdrop(address(rewardTokenContract), projectAddress);
 
         // 6. 向空投合约转入 10 万枚 RWT
-        bool success = token.transfer(address(airdrop), AIRDROP_AMOUNT);
+        bool success = rewardTokenContract.transfer(address(airdropContract), AIRDROP_AMOUNT);
 
         require(success, "Transfer failed");
 
@@ -44,15 +44,15 @@ contract Deploy is Script {
         // 8. 打印部署结果
         console.log("========== Deployment Result ==========");
 
-        console.log("RewardToken Address:", address(token));
-        console.log("Airdrop Address:", address(airdrop));
-        console.log("Authorized Signer:", airdrop.authorizedSigner());
+        console.log("RewardToken Address:", address(rewardTokenContract));
+        console.log("Airdrop Address:", address(airdropContract));
+        console.log("Project Address:", airdropContract.authorizedSigner());
 
-        console.log("Total Supply (RWT):", token.totalSupply() / 1e18);
+        console.log("Total Supply (RWT):", rewardTokenContract.totalSupply() / 1e18);
 
-        console.log("Deployer Balance (RWT):", token.balanceOf(deployer) / 1e18);
+        console.log("Deployer Balance (RWT):", rewardTokenContract.balanceOf(deployerEoaAddress) / 1e18);
 
-        console.log("Airdrop Balance (RWT):", token.balanceOf(address(airdrop)) / 1e18);
+        console.log("Airdrop Balance (RWT):", rewardTokenContract.balanceOf(address(airdropContract)) / 1e18);
 
         console.log("========== Deployment End ==========");
     }

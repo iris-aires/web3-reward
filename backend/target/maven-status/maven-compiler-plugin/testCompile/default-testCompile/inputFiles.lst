@@ -1,1 +1,5 @@
-/Users/zhengxiang/data/github/web3-reward/backend/src/test/java/com/web3/reward/RewardApplicationTests.java
+/Users/zhengxiang/Data/web3-reward/backend/src/test/java/com/web3/reward/AbiEncodeTest.java
+/Users/zhengxiang/Data/web3-reward/backend/src/test/java/com/web3/reward/LocalAirdropVoucherServiceTest.java
+/Users/zhengxiang/Data/web3-reward/backend/src/test/java/com/web3/reward/RewardApplicationTests.java
+/Users/zhengxiang/Data/web3-reward/backend/src/test/java/com/web3/reward/TokenControllerTests.java
+/Users/zhengxiang/Data/web3-reward/backend/src/test/java/com/web3/reward/service/DiceGameServiceTest.java

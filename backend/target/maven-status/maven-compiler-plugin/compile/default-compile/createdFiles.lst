@@ -1,2 +1,13 @@
-com/web3/reward/controller/HealthController.class
-com/web3/reward/RewardApplication.class
+com/web3/reward/controller/AirdropVoucherController$RollRequest.class
+com/web3/reward/repository/InMemoryDiceRoundStore$WalletRounds.class
+com/web3/reward/controller/AirdropVoucherController$VoucherRequest.class
+com/web3/reward/repository/DiceRoundStore$RoundSelector.class
+com/web3/reward/repository/DiceRoundStore$DiceRound.class
+com/web3/reward/repository/InMemoryDiceRoundStore.class
+com/web3/reward/controller/AirdropVoucherController.class
+com/web3/reward/repository/JdbcDiceRoundStore.class
+com/web3/reward/service/DiceGameService$RoundResult.class
+com/web3/reward/service/DiceGameService.class
+com/web3/reward/service/LocalAirdropVoucherService$ClaimVoucher.class
+com/web3/reward/service/LocalAirdropVoucherService.class
+com/web3/reward/repository/DiceRoundStore.class

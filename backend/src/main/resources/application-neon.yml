@@ -1,4 +1,4 @@
-# 在引入 JDBC 或 MyBatis-Plus 后启用 neon profile。
+# 启用 neon profile 后使用 PostgreSQL 保存投掷回合及中奖记录。
 spring:
   datasource:
     url: ${NEON_JDBC_URL}
@@ -7,3 +7,7 @@ spring:
     hikari:
       maximum-pool-size: 4
       minimum-idle: 0
+      data-source-properties:
+        "[channelBinding]": "${NEON_CHANNEL_BINDING:prefer}"
+  flyway:
+    locations: classpath:db/neon

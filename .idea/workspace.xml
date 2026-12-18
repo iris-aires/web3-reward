@@ -4,7 +4,138 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="12559dad-66c8-422d-a3fb-20a1f3e01a8f" name="Changes" comment="" />
+    <list default="true" id="12559dad-66c8-422d-a3fb-20a1f3e01a8f" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/controller/AirdropVoucherController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/controller/TokenController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/dto/TokenInfo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/repository/DiceRoundStore.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/repository/InMemoryDiceRoundStore.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/repository/JdbcDiceRoundStore.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/service/AirdropService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/service/ContractCallService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/service/DiceGameService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/service/Erc20Service.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/service/LocalAirdropVoucherService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/main/resources/db/neon/V1__persist_dice_rounds.sql" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/test/java/com/web3/reward/LocalAirdropVoucherServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/test/java/com/web3/reward/TokenControllerTests.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/backend/src/test/java/com/web3/reward/service/DiceGameServiceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/contracts/.env.example" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/.gitignore" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/AGENTS.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/animated-die.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/claim-panel.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/globals.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/layout.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/locale-provider.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/messages.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/page.tsx" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/app/wallet.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/next.config.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/package-lock.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/package.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/frontend/tsconfig.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/issue-local-claim.sh" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/scripts/start-anvil.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/config/Web3jConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/config/Web3jConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/controller/ChainController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/controller/ChainController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/controller/HealthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/java/com/web3/reward/controller/HealthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application-neon.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application-neon.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/src/test/java/com/web3/reward/AbiEncodeTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/backend/src/test/java/com/web3/reward/AbiEncodeTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/application-neon.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/application-neon.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/config/Web3jConfig.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/config/Web3jConfig.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/ChainController$ChainInfo.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/ChainController$ChainInfo.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/ChainController$EthBalance.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/ChainController$EthBalance.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/ChainController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/ChainController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/HealthController.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/classes/com/web3/reward/controller/HealthController.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/compile/default-compile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/createdFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/maven-status/maven-compiler-plugin/testCompile/default-testCompile/inputFiles.lst" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/test-classes/com/web3/reward/AbiEncodeTest$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/test-classes/com/web3/reward/AbiEncodeTest$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/backend/target/test-classes/com/web3/reward/AbiEncodeTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/backend/target/test-classes/com/web3/reward/AbiEncodeTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/.env" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/broadcast/Deploy.s.sol/31337/dry-run/run-1797576814884.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/broadcast/Deploy.s.sol/31337/dry-run/run-latest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/broadcast/Deploy.s.sol/31337/dry-run/run-latest.recovery.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/broadcast/Deploy.s.sol/31337/run-1797576872050.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/broadcast/Deploy.s.sol/31337/run-latest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/broadcast/Deploy.s.sol/31337/run-latest.recovery.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/dry-run/run-1797576814884.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/dry-run/run-latest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/dry-run/run-latest.json.recovery.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/dry-run/run-latest.json.recovery.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/run-1797576872050.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/run-latest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/run-latest.json.recovery.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/Deploy.s.sol/31337/run-latest.json.recovery.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/solidity-files-cache.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/cache/solidity-files-cache.json.abi.lock" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Airdrop.sol/Airdrop.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Airdrop.t.sol/AirdropTest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Airdrop.t.sol/VmContractHelperca142b65518e55180b395d5dae5278a35ecb7dad544bbc73dc9a184ff52b5c80.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Base.sol/CommonBase.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Base.sol/ScriptBase.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Base.sol/TestBase.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Bytes.sol/Bytes.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Context.sol/Context.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Deploy.s.sol/Deploy.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/ECDSA.sol/ECDSA.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/EIP712.sol/EIP712.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/ERC20.sol/ERC20.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/IERC1363.sol/IERC1363.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/IERC165.sol/IERC165.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/IERC20.sol/IERC20.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/IERC20Metadata.sol/IERC20Metadata.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/IERC5267.sol/IERC5267.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/IMulticall3.sol/IMulticall3.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Math.sol/Math.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/MessageHashUtils.sol/MessageHashUtils.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Panic.sol/Panic.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/ReentrancyGuard.sol/ReentrancyGuard.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/RewardToken.sol/RewardToken.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/RewardToken.t.sol/RewardTokenTest.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/RewardToken.t.sol/VmContractHelper676edfecd033f88da523a847483e06bb2c874eadebe47d2c3c0291c454547df1.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/SafeCast.sol/SafeCast.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/SafeERC20.sol/SafeERC20.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Script.sol/Script.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/ShortStrings.sol/ShortStrings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/SignedMath.sol/SignedMath.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdAssertions.sol/StdAssertions.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdChains.sol/StdChains.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdCheats.sol/StdCheats.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdCheats.sol/StdCheatsSafe.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdConstants.sol/StdConstants.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdError.sol/stdError.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdInvariant.sol/StdInvariant.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdJson.sol/stdJson.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdMath.sol/stdMath.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdStorage.sol/stdStorage.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdStorage.sol/stdStorageSafe.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdStyle.sol/StdStyle.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdToml.sol/stdToml.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StdUtils.sol/StdUtils.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/StorageSlot.sol/StorageSlot.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Strings.sol/Strings.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Test.sol/Test.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Vm.sol/Vm.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/Vm.sol/VmSafe.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/build-info/a5aa28368357ce45.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/console.sol/console.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/draft-IERC6093.sol/IERC1155Errors.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/draft-IERC6093.sol/IERC20Errors.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/draft-IERC6093.sol/IERC721Errors.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/out/safeconsole.sol/safeconsole.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/script/Deploy.s.sol" beforeDir="false" afterPath="$PROJECT_DIR$/contracts/script/Deploy.s.sol" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/src/Airdrop.sol" beforeDir="false" afterPath="$PROJECT_DIR$/contracts/src/Airdrop.sol" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/contracts/test/Airdrop.t.sol" beforeDir="false" afterPath="$PROJECT_DIR$/contracts/test/Airdrop.t.sol" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -16,11 +147,11 @@
   <component name="MavenImportPreferences">
     <option name="generalSettings">
       <MavenGeneralSettings>
-        <option name="customMavenHome" value="$PROJECT_DIR$/../../apache-maven" />
-        <option name="localRepository" value="$PROJECT_DIR$/../../local_repo" />
+        <option name="customMavenHome" value="$USER_HOME$/apache-maven" />
+        <option name="localRepository" value="$USER_HOME$/local_repo" />
         <option name="mavenHomeTypeForPersistence" value="CUSTOM" />
         <option name="threads" value="4" />
-        <option name="userSettingsFile" value="$PROJECT_DIR$/../../apache-maven/conf/settings.xml" />
+        <option name="userSettingsFile" value="$USER_HOME$/apache-maven/conf/settings.xml" />
       </MavenGeneralSettings>
     </option>
   </component>
@@ -31,6 +162,9 @@
   <component name="ProjectId" id="3NdRUWT3Sn9zUmIe7PFckhUQqEZ" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewFrontendState">
+    <option name="openDirectoriesWithSingleClick" value="true" />
   </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -48,9 +182,10 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "Spring Boot.RewardApplication.executor": "Run",
+    "Spring Boot.RewardApplication.executor": "Debug",
+    "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/zhengxiang/data/github/web3-reward",
+    "last_opened_file_path": "/Users/zhengxiang/Data/web3-reward",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.jshint": "true",
     "node.js.detected.package.tslint": "true",
@@ -58,18 +193,20 @@
     "node.js.selected.package.jshint": "",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
+    "npm.dev.executor": "Debug",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
     "project.structure.side.proportion": "0.4361335",
-    "settings.editor.selected.configurable": "reference.projectsettings.compiler.javacompiler"
+    "settings.editor.selected.configurable": "preferences.pluginManager"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/docs" />
       <recent name="$PROJECT_DIR$/backend" />
     </key>
   </component>
-  <component name="RunManager" selected="JUnit.AbiEncodeTest.testEncodeBalanceOf">
+  <component name="RunManager" selected="Spring Boot.RewardApplication">
     <configuration name="AbiEncodeTest.testEncodeBalanceOf" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="backend" />
       <extension name="coverage">
@@ -93,8 +230,19 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
+    <configuration name="dev" type="js.build_tools.npm" temporary="true" nameIsGenerated="true">
+      <package-json value="$PROJECT_DIR$/frontend/package.json" />
+      <command value="run" />
+      <scripts>
+        <script value="dev" />
+      </scripts>
+      <node-interpreter value="project" />
+      <envs />
+      <method v="2" />
+    </configuration>
     <recent_temporary>
       <list>
+        <item itemvalue="npm.dev" />
         <item itemvalue="JUnit.AbiEncodeTest.testEncodeBalanceOf" />
       </list>
     </recent_temporary>
@@ -102,8 +250,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
       </set>
     </attachedChunks>
   </component>
@@ -119,6 +266,16 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="UnknownFeatures">
+    <option featureType="dependencySupport" implementationName="java:io.reactivex.rxjava2:rxjava" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-core" />
+    <option featureType="dependencySupport" implementationName="javascript:npm:prettier" />
+    <option featureType="dependencySupport" implementationName="java:jakarta.validation:jakarta.validation-api" />
+    <option featureType="dependencySupport" implementationName="java:org.hibernate.validator:hibernate-validator" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework.boot:spring-boot" />
+    <option featureType="dependencySupport" implementationName="java:org.springframework:spring-webmvc" />
+    <option featureType="dependencySupport" implementationName="java:org.projectlombok:lombok" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

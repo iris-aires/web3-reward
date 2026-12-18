@@ -9,10 +9,13 @@ import org.web3j.protocol.http.HttpService;
 @Configuration
 public class Web3jConfig {
 
-    @Bean(destroyMethod = "shutdown")
-    public Web3j web3j(
-            @Value("${web3.rpc-url}") String rpcUrl) {
+    @Bean(destroyMethod = "")
+    public HttpService web3jRpc(@Value("${web3.anvil-rpc-url}") String anvilRpcUrl) {
+        return new HttpService(anvilRpcUrl);
+    }
 
-        return Web3j.build(new HttpService(rpcUrl));
+    @Bean(destroyMethod = "shutdown")
+    public Web3j web3j(HttpService web3jRpc) {
+        return Web3j.build(web3jRpc);
     }
 }

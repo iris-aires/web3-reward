@@ -1,0 +1,6 @@
+/contracts/.env
+
+/backend/target/
+/contracts/out/
+/contracts/cache/
+/contracts/broadcast/

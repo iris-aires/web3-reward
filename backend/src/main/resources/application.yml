@@ -4,8 +4,22 @@ server:
 spring:
   application:
     name: web3-reward
+  config:
+    import:
+      - "optional:file:../contracts/.env[.properties]"
+      - "optional:file:./contracts/.env[.properties]"
 web3:
-  rpc-url: http://127.0.0.1:8545
-  chain-id: 31337
-  token-address: "0x5FbDB2315678afecb367f032d93F642f64180aa3"
-  airdrop-address: "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512"
+  anvil-rpc-url: "${ANVIL_RPC_URL}"
+  anvil-chain-id: "${ANVIL_CHAIN_ID}"
+  reward-token-contract-address: "${REWARD_TOKEN_CONTRACT_ADDRESS}"
+  airdrop-contract-address: "${AIRDROP_CONTRACT_ADDRESS}"
+  project-address: "${PROJECT_ADDRESS:}"
+  local-vouchers-enabled: "${LOCAL_VOUCHERS_ENABLED:false}"
+
+---
+spring:
+  config:
+    activate:
+      on-profile: "!neon"
+  autoconfigure:
+    exclude: org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
